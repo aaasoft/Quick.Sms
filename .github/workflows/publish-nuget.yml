@@ -45,7 +45,7 @@ jobs:
 
       - name: Pack
         run: |
-          for proj in Quick.Sms/Quick.Sms.csproj Quick.Sms.CMCC.CloudMAS/Quick.Sms.CMCC.CloudMAS.csproj; do
+          for proj in Quick.Sms/Quick.Sms.csproj; do
             dotnet pack "$proj" -c Release -p:DebugType=none -p:Version=${{ steps.version.outputs.version }} -p:PackageVersion=${{ steps.version.outputs.version }} -o packages
           done
 
