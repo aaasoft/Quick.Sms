@@ -36,7 +36,7 @@ namespace Quick.Sms
         /// <summary>
         /// 结尾字符数组
         /// </summary>
-        public virtual string[] TailStrings { get; } = ["> "];
+        public virtual string[] TailStrings { get; } = new string[] { "> " };
         /// <summary>
         /// 是否支持UCS2字符集
         /// </summary>
