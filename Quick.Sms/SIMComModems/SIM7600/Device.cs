@@ -125,7 +125,7 @@ namespace Quick.Sms.SIMComModems.SIM7600
             writeCommand = "AT+CSMP=?";
             if (WriteCommand(writeCommand, null, out rep))
             {
-                writeCommand = "AT+CSMP=17,167,2,25";
+                writeCommand = "AT+CSMP=17,167,0,8";
                 if (!WriteCommand(writeCommand, null, out rep))
                     throw new IOException($"发送指令[{writeCommand}]时，响应：{rep}");
             }

@@ -34,6 +34,10 @@ namespace Quick.Sms
         /// </summary>
         public virtual string ReadNewLine { get; } = "\r\n";
         /// <summary>
+        /// 结尾字符数组
+        /// </summary>
+        public virtual string[] TailStrings { get; } = ["> "];
+        /// <summary>
         /// 是否支持UCS2字符集
         /// </summary>
         public virtual bool SupportCharterSet_UCS2 { get; } = true;
@@ -344,6 +348,9 @@ namespace Quick.Sms
                             break;
                         ret += readCount;
                         text = Encoding.ASCII.GetString(buffer, 0, ret);
+                        var tailStrings = TailStrings;
+                        if (tailStrings != null && tailStrings.Any(t => text.EndsWith(t)))
+                            break;
                         if (text.EndsWith(ReadNewLine))
                             break;
                         await Task.Delay(100);
